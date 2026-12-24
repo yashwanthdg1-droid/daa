@@ -1,5 +1,4 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 
 df = pd.read_csv("laptops - Laptops.csv")
 
@@ -36,10 +35,3 @@ strongest_correlation = other_factors[strongest_factor]
 
 print("\nStrongest Relationship with Price:")
 print(strongest_factor, "=", round(strongest_correlation, 4))
-
-plt.figure(figsize=(10, 6))
-other_factors.sort_values().plot(kind="barh")
-plt.xlabel("Correlation Coefficient")
-plt.ylabel("Factors")
-plt.title("Correlation of Laptop Price with Other Factors")
-plt.show()
