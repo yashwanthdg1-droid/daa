@@ -1,0 +1,16 @@
+from math import comb
+import pandas as pd
+
+params = pd.read_csv("museumparameter - Museum Parameters.csv")
+n = int(params.loc[0, "number_of_visitors_n"])
+p = float(params.loc[0, "purchase_probability_p"])
+
+p_all = p ** n
+
+p_at_most_7 = sum(
+    comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
+    for k in range(8)
+)
+
+print("Probability that all 10 buy:", round(p_all, 6))
+print("Probability that at most 7 buy:", round(p_at_most_7, 6))
